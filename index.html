@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Habit Calendar</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app">
+    <div class="card">
+      <div class="app-title">
+        <span class="icon">📆</span>
+        <span>Habit Calendar</span>
+      </div>
+      <div class="subtitle">Tap days to toggle checks. Data is saved on this device.</div>
+    </div>
+
+    <div class="card">
+      <div style="display: flex; gap: 8px; align-items: center;">
+        <div class="tabs" id="habit-tabs"></div>
+        <button id="add-habit" class="nav-btn" style="width: 24px; height: 24px; font-size: 0.9rem; color: var(--accent); flex-shrink: 0;">+</button>
+      </div>
+      <div class="hint">
+        Long press / hold to quickly see the date (via browser tooltip on desktop), but mostly just tap to add/remove checks.
+      </div>
+      <div style="margin-top: 8px; display: flex; gap: 8px; align-items: center;">
+        <label style="font-size: 0.8rem; color: var(--muted);">Max checks:</label>
+        <button id="decrease-max" class="nav-btn" style="width: 24px; height: 24px; font-size: 0.9rem;">−</button>
+        <span id="max-checks-display" style="font-size: 0.8rem; color: var(--text); min-width: 20px; text-align: center;">1</span>
+        <button id="increase-max" class="nav-btn" style="width: 24px; height: 24px; font-size: 0.9rem;">+</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="calendar-header">
+        <div class="month-label" id="month-label"></div>
+        <div class="nav-buttons">
+          <button class="nav-btn" id="prev-month" aria-label="Previous month">‹</button>
+          <button class="nav-btn" id="today-btn" aria-label="Jump to today">●</button>
+          <button class="nav-btn" id="next-month" aria-label="Next month">›</button>
+        </div>
+      </div>
+
+      <div class="weekday-row">
+        <div class="weekday">Mon</div>
+        <div class="weekday">Tue</div>
+        <div class="weekday">Wed</div>
+        <div class="weekday">Thu</div>
+        <div class="weekday">Fri</div>
+        <div class="weekday">Sat</div>
+        <div class="weekday">Sun</div>
+      </div>
+
+      <div class="calendar-grid" id="calendar-grid"></div>
+    </div>
+
+    <div class="footer">
+      Stored locally with <code>localStorage</code>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
