@@ -116,9 +116,13 @@ function renderHabitTabs() {
     btn.prepend(dot);
 
     let longPressTimer;
-    let touchStartTime;
+    let isLongPress = false;
 
     btn.addEventListener("click", () => {
+      if (isLongPress) {
+        isLongPress = false;
+        return;
+      }
       activeHabitIndex = index;
       document
         .querySelectorAll(".tab-btn")
@@ -142,8 +146,9 @@ function renderHabitTabs() {
 
     // Long-press to delete (mobile)
     btn.addEventListener("touchstart", (e) => {
-      touchStartTime = Date.now();
+      isLongPress = false;
       longPressTimer = setTimeout(() => {
+        isLongPress = true;
         deleteHabit(index);
       }, 600);
     });
