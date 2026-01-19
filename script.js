@@ -115,6 +115,9 @@ function renderHabitTabs() {
     dot.className = "dot";
     btn.prepend(dot);
 
+    let longPressTimer;
+    let touchStartTime;
+
     btn.addEventListener("click", () => {
       activeHabitIndex = index;
       document
@@ -135,6 +138,22 @@ function renderHabitTabs() {
     btn.addEventListener("contextmenu", (e) => {
       e.preventDefault();
       deleteHabit(index);
+    });
+
+    // Long-press to delete (mobile)
+    btn.addEventListener("touchstart", (e) => {
+      touchStartTime = Date.now();
+      longPressTimer = setTimeout(() => {
+        deleteHabit(index);
+      }, 600);
+    });
+
+    btn.addEventListener("touchend", () => {
+      clearTimeout(longPressTimer);
+    });
+
+    btn.addEventListener("touchmove", () => {
+      clearTimeout(longPressTimer);
     });
 
     container.appendChild(btn);

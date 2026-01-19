@@ -1,4 +1,4 @@
-# Habit Calendar
+# Seguiment
 
 A minimalist, dark-themed habit tracking calendar app. Track multiple habits with customizable settings per habit.
 
